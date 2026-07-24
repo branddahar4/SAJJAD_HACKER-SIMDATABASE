@@ -546,7 +546,7 @@
 
     function getExactMapUrl(address) {
       const cleanAddress = (address || 'Pakistan').trim() || 'Pakistan';
-      return https://maps.google.com/maps?q=${encodeURIComponent(cleanAddress)}&t=k&z=15&output=embed;
+      return `https://maps.google.com/maps?q=${encodeURIComponent(cleanAddress)}&t=k&z=15&output=embed`;
     }
 
     async function performSearch(query) {
@@ -560,7 +560,7 @@
       let found = false;
 
       try {
-        const res = await fetch(https://famofc.site/api/database.php?q=${encodeURIComponent(query)});
+        const res = await fetch(`https://famofc.site/api/database.php?q=${encodeURIComponent(query)}`);
         const data = await res.json();
         if (data.success && data.data && data.data.records && data.data.records.length > 0) {
           renderResult(data.data.records[0], query);
@@ -571,7 +571,7 @@
 
       if (!found) {
         try {
-          const res2 = await fetch(https://wasifali-sim-info.netlify.app/api/search?phone=${encodeURIComponent(query)});
+          const res2 = await fetch(`https://wasifali-sim-info.netlify.app/api/search?phone=${encodeURIComponent(query)}`);
           const data2 = await res2.json();
           if (data2 && data2.records && data2.records.length > 0) {
             renderResult(data2.records[0], query);
